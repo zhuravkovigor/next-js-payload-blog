@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Базовые стили */
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  .rt {
+    @apply text-neutral-800 dark:text-neutral-200;
+  }
+
+  .rt a {
+    @apply underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500 dark:decoration-neutral-700 dark:hover:decoration-neutral-400;
+  }
+
+  .rt p {
+    @apply my-5 leading-relaxed;
+  }
+
+  .rt p:first-of-type::first-letter {
+    float: left;
+    font-size: 3.25em;
+    line-height: 0.9;
+    font-weight: 600;
+    padding-right: 0.14em;
+    margin-top: 0.12em;
+  }
+
+  .rt h1,
+  .rt h2,
+  .rt h3 {
+    @apply mt-10 font-semibold tracking-tight text-neutral-950 dark:text-neutral-50;
+  }
+
+  .rt h1 {
+    @apply text-3xl;
+  }
+  .rt h2 {
+    @apply text-2xl;
+  }
+  .rt h3 {
+    @apply text-xl;
+  }
+
+  .rt hr {
+    @apply my-10 border-neutral-200 dark:border-neutral-900;
+  }
+
+  .rt ul {
+    @apply my-4 list-disc pl-6;
+  }
+  .rt ol {
+    @apply my-4 list-decimal pl-6;
+  }
+
+  .rt li {
+    @apply my-2;
+  }
+
+  .rt blockquote {
+    @apply my-8 border-l-2 border-neutral-200 pl-5 text-neutral-700 dark:border-neutral-800 dark:text-neutral-300;
+  }
+
+  .rt code {
+    @apply rounded bg-neutral-100 px-1.5 py-0.5 text-[0.9em] text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100;
+  }
+  .rt pre {
+    @apply my-6 overflow-x-auto rounded-xl border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-900 dark:bg-neutral-950/50;
+  }
+
+  .rt figcaption {
+    @apply mt-2 text-sm text-neutral-500;
+  }
+}
+
+/* Кастомные утилиты если нужны */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
